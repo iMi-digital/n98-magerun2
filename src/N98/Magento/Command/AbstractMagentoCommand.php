@@ -128,7 +128,14 @@ abstract class AbstractMagentoCommand extends Command
      */
     protected function initMagento()
     {
+        static $init = false;
+
+        if ($init) {
+            return $init;
+        }
+
         $init = $this->getApplication()->initMagento();
+
         if ($init) {
             $this->_magentoRootFolder = $this->getApplication()->getMagentoRootFolder();
         }
@@ -146,6 +153,12 @@ abstract class AbstractMagentoCommand extends Command
      */
     public function detectMagento(OutputInterface $output, $silent = true)
     {
+        static $ranDetected = false;
+        if ($ranDetected) {
+            return;
+        }
+        $ranDetected = true;
+
         $this->getApplication()->detectMagento();
 
         $this->_magentoEnterprise = $this->getApplication()->isMagentoEnterprise();
@@ -256,6 +269,12 @@ abstract class AbstractMagentoCommand extends Command
      */
     public function injectObjects(OutputInterface $output)
     {
+        static $ran = false;
+        if ($ran) {
+            return;
+        }
+        $ran = true;
+
         /* @var $injectionHelper InjectionHelper */
         if (method_exists($this, 'inject')) {
             $this->detectMagento($output);

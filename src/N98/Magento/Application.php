@@ -81,7 +81,7 @@ class Application extends BaseApplication
     /**
      * @var bool
      */
-    protected $_isInitialized = false;
+    protected  $_isInitialized = false;
 
     /**
      * @var EventDispatcher
@@ -370,7 +370,10 @@ class Application extends BaseApplication
      */
     public function init(array $initConfig = [], InputInterface $input = null, OutputInterface $output = null)
     {
-        if ($this->_isInitialized) {
+        static $isInitialized = false;
+
+        if ($isInitialized) {
+            $this->_isInitialized = $isInitialized = true;
             return;
         }
 
@@ -427,7 +430,7 @@ class Application extends BaseApplication
         }
         $this->registerHelpers();
 
-        $this->_isInitialized = true;
+        $this->_isInitialized = $isInitialized = true;
     }
 
     /**
